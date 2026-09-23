@@ -1,0 +1,28 @@
+# deps
+node_modules/
+# builds
+dist/
+dist-ssr/
+build/
+# vercel / tanstack cache
+.vercel/
+.tanstack/
+nitro/
+.output/
+# env
+.env
+.env.*
+!.env.example
+# logs
+logs/
+*.log
+npm-debug.log*
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+# local sqlite / pg
+*.sqlite
+*.db

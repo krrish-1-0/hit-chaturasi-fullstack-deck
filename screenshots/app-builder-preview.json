@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "श्री हित चौरासी",
+      "hasCanvas": false,
+      "bodyTextLen": 193,
+      "bodyTextHash": "23194d4898a81425c3b728081831a3a23d053566d2b2e2bb1c0df98095f0dd94",
+      "bodyTextPrefix": "अनुक्रम आवरण दोनों 1/102 श्री राधावल्लभ सम्प्रदाय श्री हित चौरास",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "श्री हित चौरासी",
+      "hasCanvas": false,
+      "bodyTextLen": 185,
+      "bodyTextHash": "c9621af7d305864555de87936446336049f52cf8aaf98ab983a141a853ad1b78",
+      "bodyTextPrefix": "आवरण दोनों 1/102 श्री राधावल्लभ सम्प्रदाय श्री हित चौरासी Hita-C",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

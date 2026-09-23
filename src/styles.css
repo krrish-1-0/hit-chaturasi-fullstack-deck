@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #f4ead4;
+  --color-parchment-deep: #e7d5ae;
+  --color-crimson: #6b1d2a;
+  --color-crimson-deep: #3f1018;
+  --color-gold: #c4a35a;
+  --color-ink: #2a1810;
+  --color-ink-soft: #5a4033;
+  --color-kunj: #2f4a3a;
+  --color-cream: #fbf6ea;
+  --font-dev: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --font-display: "Cormorant Garamond", "Tiro Devanagari Hindi", serif;
+  --font-body: "Source Serif 4", "Tiro Devanagari Hindi", serif;
+  --radius-sm: 0.4rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.15rem;
+  --radius-xl: 1.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.ornament-border {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-gold) 55%, transparent),
+    inset 0 0 0 8px color-mix(in oklab, var(--color-crimson) 12%, transparent),
+    inset 0 0 0 9px color-mix(in oklab, var(--color-gold) 40%, transparent);
+}
+
+.verse-dev {
+  font-family: var(--font-dev);
+  font-feature-settings: "kern" 1;
+  line-height: 1.85;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .slide-print {
+    break-after: page;
+    height: 100vh;
+    width: 100vw;
+  }
+}
