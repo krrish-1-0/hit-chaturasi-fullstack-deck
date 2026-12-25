@@ -4,13 +4,19 @@ import {
   ChevronRight,
   Languages,
   List,
+  Minus,
+  Moon,
+  Plus,
   Printer,
+  Search,
+  Sun,
   X,
 } from "lucide-react";
 import { PADAS } from "@/data/padas";
 import { PADA_START, SLIDES } from "@/data/slides";
 import { cn } from "@/lib/cn";
-import { useDeck, type Lang } from "@/lib/store";
+import { FONT_SCALES, useDeck, type Lang } from "@/lib/store";
+import { LotusGlyph } from "./ornament";
 import {
   AvatarSlide,
   BioSlide,
@@ -24,27 +30,50 @@ import {
   RaagsOverviewSlide,
   ReciteSlide,
   SakhisSlide,
+  SampradayaSlide,
   SankhyaSlide,
   ScholarSlide,
   TempleSlide,
   TocSlide,
-  SampradayaSlide,
   WhatSlide,
   WorksSlide,
 } from "./content-slides";
 
 export function Deck() {
-  const { index, lang, tocOpen, setIndex, next, prev, setLang, setToc } = useDeck();
+  const {
+    index,
+    lang,
+    tocOpen,
+    theme,
+    fontScale,
+    setIndex,
+    next,
+    prev,
+    setLang,
+    setToc,
+    toggleTheme,
+    incFont,
+    decFont,
+    hydratePrefs,
+  } = useDeck();
   const len = SLIDES.length;
   const safe = ((index % len) + len) % len;
   const slide = SLIDES[safe];
   const touch = useRef<{ x: number; y: number } | null>(null);
   const [query, setQuery] = useState("");
+  const activeItemRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    hydratePrefs();
+  }, [hydratePrefs]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) {
+        if (e.key === "Escape") setToc(false);
+        return;
+      }
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
         e.preventDefault();
         next(len);
@@ -54,8 +83,10 @@ export function Deck() {
       } else if (e.key === "Escape") {
         setToc(false);
       } else if (e.key === "Home") {
+        e.preventDefault();
         setIndex(0);
       } else if (e.key === "End") {
+        e.preventDefault();
         setIndex(len - 1);
       }
     };
@@ -63,49 +94,118 @@ export function Deck() {
     return () => window.removeEventListener("keydown", onKey);
   }, [len, next, prev, setIndex, setToc]);
 
+  useEffect(() => {
+    if (tocOpen && activeItemRef.current) {
+      activeItemRef.current.scrollIntoView({ block: "center" });
+    }
+  }, [tocOpen]);
+
   const filtered = useMemo(() => {
     const q = query.trim();
     if (!q) return SLIDES.map((s, i) => ({ s, i }));
+    const ql = q.toLowerCase();
     return SLIDES.map((s, i) => ({ s, i })).filter(({ s }) => {
       const pada = s.kind === "pada" ? PADAS[s.n - 1] : null;
-      const blob = `${s.title} ${pada?.theme ?? ""} ${pada?.raag ?? ""} ${pada?.original ?? ""}`;
-      return blob.includes(q) || blob.toLowerCase().includes(q.toLowerCase());
+      const blob = `${s.title} ${pada?.theme ?? ""} ${pada?.raag ?? ""} ${pada?.raagEn ?? ""} ${pada?.original ?? ""}`;
+      return blob.includes(q) || blob.toLowerCase().includes(ql);
     });
   }, [query]);
 
   const progress = ((safe + 1) / len) * 100;
+  const minScale = FONT_SCALES[0];
+  const maxScale = FONT_SCALES[FONT_SCALES.length - 1];
 
   return (
-    <div className="flex h-dvh flex-col bg-crimson-deep text-parchment">
-      <nav className="no-print flex items-center gap-2 border-b border-gold/20 bg-crimson-deep px-3 py-2">
-        <button
-          type="button"
-          onClick={() => setToc(true)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-parchment hover:bg-white/5"
-          aria-label="अनुक्रम"
-        >
-          <List className="size-5" />
-          <span className="font-display hidden text-sm sm:inline">अनुक्रम</span>
-        </button>
-        <p className="font-dev min-w-0 flex-1 truncate text-sm text-parchment/90">
-          {slide.title}
-        </p>
-        <LangToggle lang={lang} setLang={setLang} />
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="hidden min-h-11 rounded-md px-2 text-parchment hover:bg-white/5 md:inline-flex"
-          aria-label="Print"
-        >
-          <Printer className="size-5" />
-        </button>
-        <span className="font-display tabular-nums text-xs text-gold">
-          {safe + 1}/{len}
-        </span>
+    <div className="flex h-dvh flex-col bg-canvas text-ink">
+      {/* Calm minimal top chrome */}
+      <nav
+        aria-label="Deck controls"
+        className="no-print flex h-14 shrink-0 items-center justify-between gap-2 border-b border-line bg-canvas/95 px-3 backdrop-blur-sm sm:px-5"
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setToc(true)}
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-transparent px-2 text-ink-soft transition-colors hover:border-line hover:bg-surface-tint hover:text-ink"
+            aria-label="अनुक्रम · Open slide index"
+          >
+            <List className="size-4" />
+            <span className="font-ui hidden text-xs font-medium tracking-wide sm:inline">
+              अनुक्रम
+            </span>
+          </button>
+
+          <span className="hidden h-4 w-px bg-line sm:inline-block" aria-hidden="true" />
+
+          <div className="flex min-w-0 items-center gap-2">
+            <LotusGlyph className="hidden size-3.5 shrink-0 text-accent/80 md:inline-block" />
+            <p className="font-dev truncate text-sm text-ink-soft">{slide.title}</p>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          {/* Font scaling control */}
+          <div
+            className="hidden items-center rounded-md border border-line bg-surface-elevated/60 p-0.5 sm:inline-flex"
+            role="group"
+            aria-label="Font size"
+          >
+            <button
+              type="button"
+              onClick={decFont}
+              disabled={fontScale <= minScale}
+              className="inline-flex size-7 items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-surface-tint hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent"
+              aria-label="Decrease text size"
+              title="Smaller text"
+            >
+              <Minus className="size-3.5" />
+            </button>
+            <span className="font-ui w-7 text-center text-[0.7rem] font-medium tabular-nums text-ink-soft">
+              {Math.round(fontScale * 100)}
+            </span>
+            <button
+              type="button"
+              onClick={incFont}
+              disabled={fontScale >= maxScale}
+              className="inline-flex size-7 items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-surface-tint hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent"
+              aria-label="Increase text size"
+              title="Larger text"
+            >
+              <Plus className="size-3.5" />
+            </button>
+          </div>
+
+          <LangToggle lang={lang} setLang={setLang} />
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex size-9 items-center justify-center rounded-md border border-transparent text-ink-soft transition-colors hover:border-line hover:bg-surface-tint hover:text-ink"
+            aria-label={theme === "dark" ? "Switch to parchment light theme" : "Switch to warm umber dark theme"}
+            title={theme === "dark" ? "Parchment light" : "Umber night"}
+          >
+            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="hidden size-9 items-center justify-center rounded-md border border-transparent text-ink-soft transition-colors hover:border-line hover:bg-surface-tint hover:text-ink md:inline-flex"
+            aria-label="Print deck"
+            title="Print"
+          >
+            <Printer className="size-4" />
+          </button>
+
+          <span className="font-ui ml-1 min-w-[3.2rem] text-right text-xs font-medium tabular-nums text-ink-muted">
+            {safe + 1} / {len}
+          </span>
+        </div>
       </nav>
 
-      <div
-        className="relative min-h-0 flex-1"
+      {/* Main manuscript folio viewport */}
+      <main
+        className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5 md:px-10 md:py-6"
         onTouchStart={(e) => {
           const t = e.changedTouches[0];
           touch.current = { x: t.clientX, y: t.clientY };
@@ -116,100 +216,209 @@ export function Deck() {
           const dx = t.clientX - touch.current.x;
           const dy = t.clientY - touch.current.y;
           touch.current = null;
-          if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+          if (Math.abs(dx) < 52 || Math.abs(dx) < Math.abs(dy)) return;
           if (dx < 0) next(len);
           else prev();
         }}
       >
         <SlideView key={slide.id} lang={lang} />
-      </div>
+      </main>
 
-      <div className="no-print h-1 bg-crimson">
-        <div className="h-full bg-gold" style={{ width: `${progress}%` }} />
-      </div>
-
-      <div className="no-print flex items-center justify-between gap-3 px-3 py-2">
-        <button
-          type="button"
-          onClick={prev}
-          disabled={safe === 0}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gold/30 text-parchment disabled:opacity-30"
-          aria-label="Previous"
-        >
-          <ChevronLeft className="size-6" />
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={len - 1}
-          value={safe}
-          onChange={(e) => setIndex(Number(e.target.value))}
-          className="w-full accent-gold"
-          aria-label="Slide"
+      {/* Bottom progress hairline + restrained navigation rail */}
+      <footer className="no-print relative shrink-0 border-t border-line bg-canvas/95">
+        <div
+          className="absolute top-[-1px] left-0 h-[2px] bg-accent transition-[width] duration-300 ease-out"
+          style={{ width: `${progress}%` }}
+          aria-hidden="true"
         />
-        <button
-          type="button"
-          onClick={() => next(len)}
-          disabled={safe === len - 1}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gold/30 text-parchment disabled:opacity-30"
-          aria-label="Next"
-        >
-          <ChevronRight className="size-6" />
-        </button>
-      </div>
 
-      {tocOpen ? (
-        <div className="no-print fixed inset-0 z-40 flex">
+        <div className="mx-auto flex h-14 w-full max-w-[78rem] items-center gap-3 px-3 sm:gap-5 sm:px-6">
           <button
             type="button"
-            className="absolute inset-0 bg-ink/50"
-            aria-label="Close contents"
+            onClick={prev}
+            disabled={safe === 0}
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md border border-line bg-surface-elevated/60 px-2.5 text-ink-soft transition-colors hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 sm:px-3"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft className="size-4" />
+            <span className="font-ui hidden text-xs font-medium sm:inline">पिछला</span>
+          </button>
+
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <input
+              type="range"
+              min={0}
+              max={len - 1}
+              value={safe}
+              onChange={(e) => setIndex(Number(e.target.value))}
+              className="deck-range w-full"
+              aria-label="Jump to slide"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => next(len)}
+            disabled={safe === len - 1}
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md border border-line bg-surface-elevated/60 px-2.5 text-ink-soft transition-colors hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 sm:px-3"
+            aria-label="Next slide"
+          >
+            <span className="font-ui hidden text-xs font-medium sm:inline">अगला</span>
+            <ChevronRight className="size-4" />
+          </button>
+        </div>
+      </footer>
+
+      {/* Serene slide index drawer */}
+      {tocOpen ? (
+        <div
+          className="no-print fixed inset-0 z-40 flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="अनुक्रम · Slide Index"
+        >
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/35 backdrop-blur-[2px] transition-opacity"
+            aria-label="Close slide index"
             onClick={() => setToc(false)}
           />
-          <aside className="relative z-10 flex h-full w-[min(100%,22rem)] flex-col bg-parchment text-ink shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gold/30 px-4 py-3">
-              <p className="font-dev text-lg text-crimson">अनुक्रम</p>
+          <aside className="relative z-10 flex h-full w-[min(100%,23rem)] flex-col border-r border-line bg-surface text-ink shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line px-5 py-4">
+              <div className="flex items-center gap-2.5">
+                <LotusGlyph className="size-4 text-accent" />
+                <div>
+                  <p className="font-dev text-lg leading-tight text-ink">अनुक्रम</p>
+                  <p className="font-ui text-[0.68rem] tracking-[0.14em] text-ink-muted uppercase">
+                    Index · {len} Slides
+                  </p>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setToc(false)}
-                className="inline-flex size-11 items-center justify-center"
-                aria-label="Close"
+                className="inline-flex size-9 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-tint hover:text-ink"
+                aria-label="Close index"
               >
-                <X className="size-5" />
+                <X className="size-4" />
               </button>
             </div>
-            <div className="px-4 py-3">
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="पद, राग, शब्द…"
-                className="h-11 w-full rounded-md border border-gold/40 bg-cream px-3 font-body text-sm text-ink outline-none focus:border-crimson"
-              />
+
+            <div className="border-b border-line px-4 py-3">
+              <div className="relative">
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-ink-muted" />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="पद, राग, शब्द खोजें…"
+                  autoFocus
+                  className="font-dev h-10 w-full rounded-md border border-line bg-surface-elevated pr-9 pl-9 text-sm text-ink placeholder:text-ink-muted outline-none transition-colors focus:border-accent"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    className="absolute top-1/2 right-2 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-sm text-ink-muted hover:text-ink"
+                    aria-label="Clear search"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                ) : null}
+              </div>
+
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {[
+                  [0, "आवरण"],
+                  [12, "मंगलाचरण"],
+                  [PADA_START, "पद १"],
+                  [PADA_START + 84, "फलस्तुति"],
+                ].map(([idx, label]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setIndex(Number(idx))}
+                    className="font-dev rounded-full border border-line bg-canvas px-2.5 py-0.5 text-xs text-ink-soft transition-colors hover:border-line-strong hover:text-accent-ink"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-6">
-              <button
-                type="button"
-                className="mb-2 w-full rounded-md px-3 py-2 text-left font-dev text-crimson hover:bg-parchment-deep/60"
-                onClick={() => setIndex(PADA_START)}
-              >
-                पद १ पर जाएँ
-              </button>
-              {filtered.map(({ s, i }) => (
+
+            <div className="folio-scroll min-h-0 flex-1 overflow-y-auto px-3 py-3">
+              {filtered.length === 0 ? (
+                <p className="font-ui px-3 py-8 text-center text-xs text-ink-muted">
+                  कोई परिणाम नहीं मिला · No matching slides
+                </p>
+              ) : (
+                <div className="space-y-0.5">
+                  {filtered.map(({ s, i }) => {
+                    const isActive = i === safe;
+                    const pada = s.kind === "pada" ? PADAS[s.n - 1] : null;
+                    return (
+                      <button
+                        key={s.id}
+                        ref={isActive ? activeItemRef : undefined}
+                        type="button"
+                        onClick={() => setIndex(i)}
+                        className={cn(
+                          "flex w-full items-start justify-between gap-3 rounded-md border-l-2 px-3 py-2 text-left transition-colors",
+                          isActive
+                            ? "border-accent bg-accent-soft text-ink"
+                            : "border-transparent text-ink-soft hover:bg-surface-tint hover:text-ink",
+                        )}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="font-dev truncate text-sm leading-snug">
+                            {pada ? `पद ${pada.n} · ${pada.theme}` : s.title}
+                          </p>
+                          {pada ? (
+                            <p className="font-ui mt-0.5 text-[0.68rem] text-ink-muted">
+                              {pada.raag} · {pada.raagEn}
+                            </p>
+                          ) : null}
+                        </div>
+                        <span
+                          className={cn(
+                            "font-ui shrink-0 pt-0.5 text-[0.7rem] tabular-nums",
+                            isActive ? "font-medium text-accent-ink" : "text-ink-muted",
+                          )}
+                        >
+                          {i + 1}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Compact font scale control inside drawer for mobile convenience */}
+            <div className="flex items-center justify-between border-t border-line px-4 py-3 sm:hidden">
+              <span className="font-ui text-xs text-ink-muted">अक्षर आकार · Text Size</span>
+              <div className="inline-flex items-center rounded-md border border-line bg-surface-elevated p-0.5">
                 <button
-                  key={s.id}
                   type="button"
-                  onClick={() => setIndex(i)}
-                  className={cn(
-                    "flex w-full items-start justify-between gap-2 rounded-md px-3 py-2 text-left",
-                    i === safe ? "bg-crimson text-parchment" : "hover:bg-parchment-deep/50",
-                  )}
+                  onClick={decFont}
+                  disabled={fontScale <= minScale}
+                  className="inline-flex size-7 items-center justify-center rounded-sm text-ink-soft disabled:opacity-30"
+                  aria-label="Decrease text size"
                 >
-                  <span className="font-dev text-sm">
-                    {s.kind === "pada" ? `पद ${s.n} · ${PADAS[s.n - 1]?.theme}` : s.title}
-                  </span>
-                  <span className="font-display shrink-0 text-xs opacity-70">{i + 1}</span>
+                  <Minus className="size-3.5" />
                 </button>
-              ))}
+                <span className="font-ui w-9 text-center text-[0.7rem] tabular-nums text-ink-soft">
+                  {Math.round(fontScale * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={incFont}
+                  disabled={fontScale >= maxScale}
+                  className="inline-flex size-7 items-center justify-center rounded-sm text-ink-soft disabled:opacity-30"
+                  aria-label="Increase text size"
+                >
+                  <Plus className="size-3.5" />
+                </button>
+              </div>
             </div>
           </aside>
         </div>
@@ -225,11 +434,12 @@ function LangToggle({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void 
     <button
       type="button"
       onClick={() => setLang(cycle[(cycle.indexOf(lang) + 1) % cycle.length])}
-      className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-parchment hover:bg-white/5"
-      aria-label="Language"
+      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-transparent px-2 text-ink-soft transition-colors hover:border-line hover:bg-surface-tint hover:text-ink"
+      aria-label={`Language mode: ${label[lang]}. Click to cycle.`}
+      title="Cycle language (दोनों / हिन्दी / EN)"
     >
-      <Languages className="size-4" />
-      <span className="font-display text-xs">{label[lang]}</span>
+      <Languages className="size-3.5 text-ink-muted" />
+      <span className="font-ui text-xs font-medium">{label[lang]}</span>
     </button>
   );
 }
