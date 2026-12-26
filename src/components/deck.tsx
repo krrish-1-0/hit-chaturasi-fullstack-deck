@@ -65,15 +65,32 @@ export function Deck() {
 
   useEffect(() => {
     hydratePrefs();
-  }, [hydratePrefs]);
+    try {
+      const m = window.location.hash.match(/^#slide-(\d+)$/);
+      if (m) {
+        const parsed = Math.max(0, Math.min(len - 1, Number(m[1]) - 1));
+        if (!Number.isNaN(parsed)) setIndex(parsed);
+      }
+    } catch {}
+  }, [hydratePrefs, len, setIndex]);
+
+  useEffect(() => {
+    try {
+      const targetHash = safe > 0 ? `#slide-${safe + 1}` : "";
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash || window.location.pathname + window.location.search);
+      }
+    } catch {}
+  }, [safe]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) {
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
         if (e.key === "Escape") setToc(false);
         return;
       }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
         e.preventDefault();
         next(len);
@@ -88,11 +105,21 @@ export function Deck() {
       } else if (e.key === "End") {
         e.preventDefault();
         setIndex(len - 1);
+      } else if (e.key === "t" || e.key === "T") {
+        e.preventDefault();
+        toggleTheme();
+      } else if (e.key === "i" || e.key === "I" || e.key === "g" || e.key === "G") {
+        e.preventDefault();
+        setToc(!tocOpen);
+      } else if (e.key === "l" || e.key === "L") {
+        e.preventDefault();
+        const order: Lang[] = ["both", "hi", "en"];
+        setLang(order[(order.indexOf(lang) + 1) % order.length]);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [len, next, prev, setIndex, setToc]);
+  }, [len, next, prev, setIndex, setToc, toggleTheme, tocOpen, lang, setLang]);
 
   useEffect(() => {
     if (tocOpen && activeItemRef.current) {
