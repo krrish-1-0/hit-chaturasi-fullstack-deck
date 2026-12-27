@@ -268,3 +268,13 @@
 }
 
 .verse-scaled { font-size: clamp(1rem, calc(1.06rem * var(--deck-scale, 1)), 1.9rem) !important; overflow-wrap: break-word; /* mobile zoom guard */ }
+
+/* === Hit Chaturasi Deck: Presentation Typography Polish (Safe Drop-In) === */
+.verse-dev, .verse-scaled { line-height: 1.9; padding-block: 0.06em; text-rendering: optimizeLegibility; text-wrap: pretty; }
+::selection { background: var(--accent-soft, #f2e5d5); color: var(--ink, #2a221c); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(156, 83, 25, 0.28); border-radius: 999px; }
+button, [role="button"] { min-height: 44px; touch-action: manipulation; transition: transform 180ms ease, box-shadow 220ms ease, border-color 180ms ease; }
+button:active, [role="button"]:active { transform: scale(0.98); }
+:focus-visible { outline: 2px solid var(--accent, #9c5319); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
