@@ -173,7 +173,7 @@ export function Deck() {
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {/* Font scaling control */}
           <div
-            className="hidden items-center rounded-md border border-line bg-surface-elevated/60 p-0.5 sm:inline-flex"
+            className="inline-flex items-center rounded-md border border-line bg-surface-elevated/60 p-0.5"
             role="group"
             aria-label="Font size"
           >
