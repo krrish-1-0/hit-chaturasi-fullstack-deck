@@ -150,6 +150,15 @@ export function Deck() {
         className="no-print flex h-14 shrink-0 items-center justify-between gap-2 border-b border-line bg-canvas/95 px-3 backdrop-blur-sm sm:px-5"
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+          <a
+            href="https://my-website-profiles.vercel.app"
+            className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md border border-transparent px-2 font-ui text-xs font-medium text-ink-muted transition-colors hover:border-line hover:bg-surface-tint hover:text-ink"
+            aria-label="Return to Profiles Hub"
+            title="Return to Profiles Hub"
+          >
+            ← <span className="hidden sm:inline">Hub</span>
+          </a>
+
           <button
             type="button"
             onClick={() => setToc(true)}
