@@ -17,10 +17,19 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "श्री हित हरिवंश महाप्रभु विरचित हित चौरासी — ८४ पद, अर्थ, राग और वृंदावन रसोपासना।",
+          "श्री हित हरिवंश महाप्रभु विरचित हित चौरासी — ८४ पद, अर्थ, राग, व्याख्या और वृंदावन रसोपासना का संपूर्ण डिजिटल संग्रह।",
       },
+      { name: "robots", content: "index, follow" },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: "श्री हित चौरासी — Shri Hit Chaturasi Fullstack Scripture Deck" },
+      { property: "og:description", content: "श्री हित हरिवंश महाप्रभु विरचित हित चौरासी — ८४ पद, अर्थ, राग, व्याख्या और वृंदावन रसोपासना का संपूर्ण डिजिटल संग्रह।" },
+      { property: "og:url", content: "https://hit-chaturasi-fullstack-deck.vercel.app/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "श्री हित चौरासी — Shri Hit Chaturasi Fullstack Scripture Deck" },
+      { name: "twitter:description", content: "श्री हित हरिवंश महाप्रभु विरचित हित चौरासी — ८४ पद, अर्थ, राग, व्याख्या और वृंदावन रसोपासना का संपूर्ण डिजिटल संग्रह।" },
     ],
     links: [
+      { rel: "canonical", href: "https://hit-chaturasi-fullstack-deck.vercel.app/" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -38,8 +47,29 @@ export const Route = createRootRoute({
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "श्री हित चौरासी — Shri Hit Chaturasi Fullstack Scripture Deck",
+  "url": "https://hit-chaturasi-fullstack-deck.vercel.app/",
+  "description": "श्री हित हरिवंश महाप्रभु विरचित हित चौरासी — ८४ पद, अर्थ, राग, व्याख्या और वृंदावन रसोपासना का संपूर्ण डिजिटल संग्रह।",
+  "inLanguage": [
+    "hi",
+    "en"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Shri Hit Harivansh Mahaprabhu"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Kaptan Krrish",
+    "url": "https://my-website-profiles.vercel.app/"
+  }
+}` }} />
       </head>
       <body className="bg-canvas text-ink">
+        <a href="#main-content" className="skip-to-content">Skip to main content</a>
         <PreviewHostBridge />
         <AuthProvider>
           <Outlet />
