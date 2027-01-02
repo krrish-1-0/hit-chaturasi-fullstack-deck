@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -240,7 +240,8 @@ export function Deck() {
       </nav>
 
       {/* Main manuscript folio viewport */}
-      <main
+      <div className="sr-only" role="status" aria-live="polite">{`स्लाइड ${safe + 1} / ${len}: ${slide.title}`}</div>
+      <main id="slide-stage"
         className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5 md:px-10 md:py-6"
         onTouchStart={(e) => {
           const t = e.changedTouches[0];
@@ -288,7 +289,7 @@ export function Deck() {
               value={safe}
               onChange={(e) => setIndex(Number(e.target.value))}
               className="deck-range w-full"
-              aria-label="Jump to slide"
+              aria-label="Jump to slide" aria-valuetext={`Slide ${safe + 1} of ${len}: ${slide.title}`}
             />
           </div>
 
@@ -394,7 +395,7 @@ export function Deck() {
                     return (
                       <button
                         key={s.id}
-                        ref={isActive ? activeItemRef : undefined}
+                        ref={isActive ? activeItemRef : undefined} aria-current={isActive ? "step" : undefined}
                         type="button"
                         onClick={() => setIndex(i)}
                         className={cn(

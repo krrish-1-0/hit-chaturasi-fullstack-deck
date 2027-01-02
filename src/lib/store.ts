@@ -1,4 +1,4 @@
-import { create } from "zustand";
+﻿import { create } from "zustand";
 
 export type Lang = "hi" | "en" | "both";
 export type ThemeMode = "light" | "dark";
@@ -33,7 +33,7 @@ function applyThemeDom(theme: ThemeMode) {
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#161310" : "#f9f5ec");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#11131b" : "#fbf7ee");
 }
 
 function applyScaleDom(scale: number) {

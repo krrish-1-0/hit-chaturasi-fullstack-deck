@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hit-chaturasi-fullstack-deck.vercel.app/sitemap.xml

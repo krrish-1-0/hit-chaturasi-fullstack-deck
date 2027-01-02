@@ -1,42 +1,45 @@
 @import "tailwindcss";
 
+/* === Hit Chaturasi 2027 Redesign — Vrindavan Temple Ivory & Kumkum Vermilion / Nikunj Indigo Night === */
 :root {
   color-scheme: light;
-  --canvas: #f9f5ec;
-  --surface: #fcf9f2;
+  --canvas: #fbf7ee;
+  --surface: #fffdf8;
   --surface-elevated: #ffffff;
-  --surface-tint: #f3ece0;
-  --ink: #2a221c;
-  --ink-soft: #4e4238;
-  --ink-muted: #75685a;
-  --accent: #9c5319;
-  --accent-ink: #824312;
-  --accent-soft: #f2e5d5;
-  --line: rgba(42, 34, 28, 0.11);
-  --line-strong: rgba(196, 113, 46, 0.36);
+  --surface-tint: #f4ecdc;
+  --ink: #231914;
+  --ink-soft: #43342a;
+  --ink-muted: #5c4b3f;
+  --accent: #9b2c1f;
+  --accent-ink: #7f1f14;
+  --accent-soft: #f6e4de;
+  --gold: #b7791f;
+  --line: rgba(35, 25, 20, 0.12);
+  --line-strong: rgba(155, 44, 31, 0.34);
   --folio-shadow:
-    0 20px 50px -28px rgba(42, 34, 28, 0.16),
-    0 2px 10px -2px rgba(42, 34, 28, 0.05);
+    0 24px 56px -28px rgba(35, 25, 20, 0.18),
+    0 2px 10px -2px rgba(35, 25, 20, 0.06);
   --deck-scale: 1;
 }
 
 .dark {
   color-scheme: dark;
-  --canvas: #161310;
-  --surface: #1f1a16;
-  --surface-elevated: #25201b;
-  --surface-tint: #28221c;
-  --ink: #f3ece1;
-  --ink-soft: #d6ccbe;
-  --ink-muted: #a99c8c;
-  --accent: #dfa04b;
-  --accent-ink: #ebb86d;
-  --accent-soft: rgba(223, 160, 75, 0.14);
-  --line: rgba(243, 236, 225, 0.11);
-  --line-strong: rgba(223, 160, 75, 0.34);
+  --canvas: #11131b;
+  --surface: #181b26;
+  --surface-elevated: #1f2331;
+  --surface-tint: #232838;
+  --ink: #f5efe4;
+  --ink-soft: #dfd5c5;
+  --ink-muted: #b5a998;
+  --accent: #eab354;
+  --accent-ink: #f5c977;
+  --accent-soft: rgba(234, 179, 84, 0.15);
+  --gold: #eab354;
+  --line: rgba(245, 239, 228, 0.12);
+  --line-strong: rgba(234, 179, 84, 0.38);
   --folio-shadow:
-    0 26px 64px -26px rgba(0, 0, 0, 0.7),
-    0 2px 12px -2px rgba(0, 0, 0, 0.4);
+    0 28px 64px -26px rgba(0, 0, 0, 0.72),
+    0 2px 12px -2px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -74,9 +77,7 @@
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-body);
-    transition:
-      background-color 240ms ease,
-      color 240ms ease;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   button:not(:disabled),
@@ -94,67 +95,88 @@
   }
 }
 
-/* Serene manuscript folio surface */
+/* Skip to slide content (WCAG 2.2 AA 2.4.1) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: top 150ms ease;
+}
+.dark .skip-link {
+  color: #11131b;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
 .folio-card {
   background-color: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--folio-shadow);
-  transition:
-    background-color 240ms ease,
-    border-color 240ms ease,
-    box-shadow 240ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .folio-inset {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 26%, transparent);
 }
 
-/* Generous vertical rhythm for Devanagari matras and shirorekha */
 .verse-dev {
   font-family: var(--font-dev);
   font-feature-settings: "kern" 1;
-  line-height: 1.9;
+  line-height: 1.92;
   white-space: pre-line;
+  padding-block: 0.06em;
+  text-rendering: optimizeLegibility;
   text-wrap: pretty;
 }
 
 .verse-scaled {
-  font-size: calc(1.06rem * var(--deck-scale));
+  font-size: clamp(1rem, calc(1.08rem * var(--deck-scale, 1)), 1.9rem);
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 768px) {
   .verse-scaled {
-    font-size: calc(1.18rem * var(--deck-scale));
+    font-size: clamp(1.1rem, calc(1.2rem * var(--deck-scale, 1)), 2rem);
   }
 }
 
 .prose-dev-scaled {
   font-size: calc(0.98rem * var(--deck-scale));
-  line-height: 1.9;
+  line-height: 1.92;
 }
 
 @media (min-width: 768px) {
   .prose-dev-scaled {
-    font-size: calc(1.04rem * var(--deck-scale));
+    font-size: calc(1.06rem * var(--deck-scale));
   }
 }
 
 .prose-en-scaled {
   font-size: calc(0.95rem * var(--deck-scale));
-  line-height: 1.72;
+  line-height: 1.74;
 }
 
 @media (min-width: 768px) {
   .prose-en-scaled {
-    font-size: calc(1rem * var(--deck-scale));
+    font-size: calc(1.02rem * var(--deck-scale));
   }
 }
 
-/* Quiet custom range scrubber */
 .deck-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 18px;
+  height: 22px;
   background: transparent;
   cursor: pointer;
 }
@@ -166,7 +188,7 @@
 }
 
 .deck-range::-webkit-slider-runnable-track {
-  height: 2px;
+  height: 3px;
   border-radius: 999px;
   background: var(--line);
 }
@@ -174,13 +196,13 @@
 .deck-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 999px;
-  margin-top: -5px;
+  margin-top: -5.5px;
   background: var(--accent);
   border: 2px solid var(--surface-elevated);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   transition: transform 140ms ease;
 }
 
@@ -189,21 +211,20 @@
 }
 
 .deck-range::-moz-range-track {
-  height: 2px;
+  height: 3px;
   border-radius: 999px;
   background: var(--line);
 }
 
 .deck-range::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 999px;
   background: var(--accent);
   border: 2px solid var(--surface-elevated);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Subtle calm slide entrance */
 @keyframes slideSettle {
   from {
     opacity: 0;
@@ -216,26 +237,36 @@
 }
 
 .slide-enter {
-  animation: slideSettle 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideSettle 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Refined quiet scrollbar for long reading slides & TOC */
 .folio-scroll::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 .folio-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 .folio-scroll::-webkit-scrollbar-thumb {
-  background: var(--line);
+  background: var(--line-strong);
   border-radius: 999px;
 }
-.folio-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--line-strong);
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -249,8 +280,8 @@
   }
   html,
   body {
-    background: #fcf9f2 !important;
-    color: #2a221c !important;
+    background: #fbf7ee !important;
+    color: #231914 !important;
   }
   nav,
   footer,
@@ -266,15 +297,3 @@
     border-radius: 0 !important;
   }
 }
-
-.verse-scaled { font-size: clamp(1rem, calc(1.06rem * var(--deck-scale, 1)), 1.9rem) !important; overflow-wrap: break-word; /* mobile zoom guard */ }
-
-/* === Hit Chaturasi Deck: Presentation Typography Polish (Safe Drop-In) === */
-.verse-dev, .verse-scaled { line-height: 1.9; padding-block: 0.06em; text-rendering: optimizeLegibility; text-wrap: pretty; }
-::selection { background: var(--accent-soft, #f2e5d5); color: var(--ink, #2a221c); }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgba(156, 83, 25, 0.28); border-radius: 999px; }
-button, [role="button"] { min-height: 44px; touch-action: manipulation; transition: transform 180ms ease, box-shadow 220ms ease, border-color 180ms ease; }
-button:active, [role="button"]:active { transform: scale(0.98); }
-:focus-visible { outline: 2px solid var(--accent, #9c5319); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

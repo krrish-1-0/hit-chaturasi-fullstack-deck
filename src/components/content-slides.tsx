@@ -1,4 +1,4 @@
-import { ArrowRight, RotateCcw } from "lucide-react";
+﻿import { ArrowRight, RotateCcw } from "lucide-react";
 import { PADAS, RAAG_COUNTS } from "@/data/padas";
 import { FAL_STUTI, JAYKARA, MANGAL, RAAG_SANKHYA, WORKS } from "@/data/extras";
 import { INTRO_COUNT, PADA_START, SLIDES } from "@/data/slides";
@@ -38,7 +38,7 @@ export function CoverSlide() {
   return (
     <article className="slide-print slide-enter folio-card relative mx-auto h-full w-full max-w-[78rem] overflow-hidden rounded-xl bg-[#1a1510]">
       <img
-        src="/art/cover-yugal.jpg"
+        src="/art/cover-yugal.jpg" fetchPriority="high" decoding="async"
         alt="श्री राधा-कृष्ण युगल, वृंदावन निकुंज"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
@@ -195,7 +195,7 @@ Around 1535 he founded the Rādhāvallabha Sampradāya at Vrindavan. Rasikas reg
         />
         <figure className="overflow-hidden rounded-lg border border-line bg-surface-tint">
           <img
-            src="/art/temple.jpg"
+            src="/art/temple.jpg" loading="lazy" decoding="async"
             alt="वृंदावन मंदिर प्रांगण"
             className="aspect-[4/3] w-full object-cover md:aspect-[4/5]"
           />
@@ -295,7 +295,7 @@ export function TempleSlide({ lang }: { lang: Lang }) {
       <div className="grid items-center gap-7 md:grid-cols-2 md:gap-10">
         <figure className="overflow-hidden rounded-lg border border-line bg-surface-tint">
           <img
-            src="/art/temple.jpg"
+            src="/art/temple.jpg" loading="lazy" decoding="async"
             alt="राधावल्लभ मंदिर भाव"
             className="aspect-[4/3] w-full object-cover md:aspect-[4/4.2]"
           />
@@ -590,7 +590,7 @@ export function CloseSlide() {
   return (
     <article className="slide-print slide-enter folio-card relative mx-auto h-full w-full max-w-[78rem] overflow-hidden rounded-xl bg-[#1a1510]">
       <img
-        src="/art/raslila.jpg"
+        src="/art/raslila.jpg" loading="lazy" decoding="async"
         alt="रासलीला"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
