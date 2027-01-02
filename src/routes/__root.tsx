@@ -75,8 +75,7 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script defer src="/upgrade-ux.js" />
-      </body>
+        </body>
     </html>
   ),
 });
